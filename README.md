@@ -74,7 +74,11 @@ npm audit --omit=dev --audit-level=moderate
 npm audit --audit-level=high
 ```
 
-See [CHANGELOG](CHANGELOG.md). The revised 1.1.0 source is a release candidate: dependency refresh, local build and 41 tests have passed; full CI and deployment checks remain pending.
+## Release status
+
+[v1.1.0](https://github.com/flamy-studio/bookstack-s3-proxy/releases/tag/v1.1.0) is the first public stable release. Local acceptance passed (41/41 tests; no known npm vulnerabilities reported in either audit), and the [final CI run](https://github.com/flamy-studio/bookstack-s3-proxy/actions/runs/46193063414) passed on Node.js 22 and 24, Nginx and Docker Compose.
+
+Full end-to-end validation of this version against a live BookStack and SeaweedFS deployment has not been performed. Follow the [deployment acceptance checklist](docs/testing.md#deployment-acceptance-on-a-non-sensitive-test-instance) before production rollout. See [CHANGELOG](CHANGELOG.md) and the [maintenance audit](docs/audit.md) for evidence and scope.
 
 ## License
 

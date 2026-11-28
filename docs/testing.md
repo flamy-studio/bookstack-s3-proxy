@@ -1,6 +1,12 @@
 # Testing and acceptance
 
-## Before publishing a stable release
+## Release acceptance — v1.1.0
+
+The release was published on 2026-11-28 from commit `55ee987505ef3c4d7ba57cc27148c46eda8013b4`. The [initial CI run](https://github.com/flamy-studio/bookstack-s3-proxy/actions/runs/46192675541) and [final CI run](https://github.com/flamy-studio/bookstack-s3-proxy/actions/runs/46193063414) both passed all four jobs: Node.js 22, Node.js 24, Nginx edge and Docker Compose. Local acceptance recorded 41/41 tests and zero known vulnerabilities in full and production npm audits. See the [maintenance audit](audit.md#final-ci-and-release-acceptance--2026-11-28) for evidence and limits.
+
+The Docker job verifies build, startup, Nginx configuration and edge liveness, not actual S3 readiness. Live BookStack/SeaweedFS E2E, container vulnerability scanning and sustained-load tests were not performed as part of this release acceptance.
+
+## Reproducing the checks for future releases
 
 The dependency lockfile was refreshed through npm during local acceptance (see [audit](audit.md)). Reproduce the checked build using the committed lockfile:
 

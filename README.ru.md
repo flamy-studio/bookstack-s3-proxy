@@ -34,6 +34,8 @@ docker compose exec bookstack-media-nginx wget -qO- http://127.0.0.1/ready
 
 ## Статус
 
-Исходники 1.1.0 подготовлены как кандидат в публичный выпуск. Зависимости обновлены, локальная сборка и 41 тест пройдены; оба npm-аудита не выявили известных уязвимостей. Для stable остаются CI и проверка развёртывания. Результаты исторической эксплуатации не означают приёмку новой сборки.
+[v1.1.0](https://github.com/flamy-studio/bookstack-s3-proxy/releases/tag/v1.1.0) — первый публичный стабильный выпуск. Локальная приёмка завершена: 41 из 41 теста пройден, оба npm-аудита на момент проверки не выявили известных уязвимостей. [Финальный CI](https://github.com/flamy-studio/bookstack-s3-proxy/actions/runs/46193063414) успешно завершён на Node.js 22 и 24, Nginx и Docker Compose.
+
+Полная эксплуатационная проверка этой версии с реальными BookStack и SeaweedFS не проводилась. Перед развёртыванием используйте [чек-лист приёмки](docs/testing.md#deployment-acceptance-on-a-non-sensitive-test-instance). Результаты исторической эксплуатации не означают полную серверную приёмку новой версии.
 
 Лицензия: Apache-2.0. Исходное уведомление MIT сохранено в [docs/LICENSE-MIT-original.txt](docs/LICENSE-MIT-original.txt).
