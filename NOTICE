@@ -1,0 +1,8 @@
+BookStack S3 Proxy
+Copyright 2026 Flamy Studio
+
+Independent integration for BookStack; not an official BookStack project.
+Original source copyright and MIT license notice are retained in
+ docs/LICENSE-MIT-original.txt.
+New maintenance distribution intended under Apache License, Version 2.0.
+Third-party dependencies retain their respective licenses.

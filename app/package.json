@@ -1,0 +1,27 @@
+{
+  "name": "bookstack-s3-proxy",
+  "version": "1.1.0",
+  "description": "Read-only S3 media gateway for self-hosted BookStack",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "test": "npm run build && node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1179.0",
+    "fastify": "^5.12.8",
+    "pino": "^9.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  },
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": "^22.0.0 || ^24.0.0"
+  }
+}

@@ -1,0 +1,88 @@
+services:
+  bookstack-media:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bookstack-media:latest
+    container_name: bookstack-media
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: "8080"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    networks:
+      - bookstack_media_internal
+      - s3_internal
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+        reservations:
+          cpus: "0.10"
+          memory: 96M
+
+  bookstack-media-nginx:
+    image: nginx:1.30-alpine
+    container_name: bookstack-media-nginx
+    restart: unless-stopped
+    depends_on:
+      bookstack-media:
+        condition: service_healthy
+    volumes:
+      - ./nginx/media.conf:/etc/nginx/conf.d/default.conf:ro
+      - nginx_cache:/var/cache/nginx/bookstack_media
+    networks:
+      - internet_proxy
+      - bookstack_media_internal
+    expose:
+      - "80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+        reservations:
+          cpus: "0.05"
+          memory: 48M
+
+volumes:
+  nginx_cache:
+
+networks:
+  internet_proxy:
+    external: true
+  bookstack_media_internal:
+    driver: bridge
+    internal: true
+  s3_internal:
+    external: true
